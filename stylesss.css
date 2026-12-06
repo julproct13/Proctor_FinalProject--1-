@@ -291,7 +291,13 @@ a:hover { color: var(--color-pink); }
   from { opacity: 0; transform: translateY(24px); }
   to   { opacity: 1; transform: none; }
 }
+/* Slide only (no fade) so the logo, the largest element, paints immediately */
+@keyframes slide-up {
+  from { transform: translateY(24px); }
+  to   { transform: none; }
+}
 .hero .container > * { animation: fade-up 0.9s var(--ease) both; }
+.hero .container > :first-child { animation-name: slide-up; }
 .hero .container > :nth-child(2) { animation-delay: 0.12s; }
 .hero .container > :nth-child(3) { animation-delay: 0.24s; }
 
