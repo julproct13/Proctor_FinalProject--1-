@@ -1,0 +1,554 @@
+/* ==========================================================================
+   Julian Proctor Photos: one-page landing page
+   1. Design tokens      7. Services
+   2. Base               8. About
+   3. Layout helpers     9. How it works
+   4. Buttons           10. Book (final CTA)
+   5. Header + nav      11. Contact + support (footer)
+   6. Hero + work       12. Motion
+                        13. Breakpoints (mobile first)
+   ========================================================================== */
+
+/* 1. DESIGN TOKENS ------------------------------------------------------- */
+:root {
+  /* Color (text pairs below meet WCAG AA on their backgrounds) */
+  --color-bg: #743838;          /* maroon page background */
+  --color-pink: #cc8b8b;        /* dusty pink: big headings, panels */
+  --color-blush: #ecd3d5;       /* nav links, soft text on maroon */
+  --color-cream: #f7f0e0;       /* cards, body text on maroon */
+  --color-heart: #c0302f;       /* red hearts */
+  --color-ink: #5a2222;         /* dark maroon text on pink or cream */
+  --color-white: #fff;
+
+  /* Type */
+  --font-display: "Anton", "Impact", "Arial Narrow", sans-serif;
+  --font-body: "Kanit", "Helvetica Neue", Arial, sans-serif;
+  --font-script: "Caveat", "Segoe Script", cursive;
+  --step--1: clamp(0.85rem, 0.82rem + 0.15vw, 0.95rem);
+  --step-0: clamp(1rem, 0.95rem + 0.25vw, 1.15rem);
+  --step-1: clamp(1.25rem, 1.1rem + 0.6vw, 1.6rem);
+  --step-2: clamp(2.25rem, 1.6rem + 3vw, 4.5rem);
+  --step-3: clamp(3.25rem, 2rem + 6vw, 8rem);
+
+  /* Spacing */
+  --space-xs: 0.5rem;
+  --space-sm: 1rem;
+  --space-md: 1.5rem;
+  --space-lg: 3rem;
+  --space-xl: clamp(3.5rem, 2.5rem + 5vw, 7rem);
+  --gutter: clamp(1.25rem, 5vw, 4rem);
+  --max-width: 80rem;
+  --header-offset: 7rem;        /* room for the sticky header (nav wraps on phones) */
+
+  --radius-photo: 1.25rem;
+  --radius-card: 1rem;
+  --shadow-lift: 0 14px 28px rgba(0, 0, 0, 0.3);
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+/* 2. BASE ---------------------------------------------------------------- */
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--header-offset);   /* anchor jumps land below the sticky header */
+}
+
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-cream);
+  font-family: var(--font-body);
+  font-weight: 300;
+  font-size: var(--step-0);
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+
+img { display: block; max-width: 100%; height: auto; }
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  text-transform: uppercase;
+  line-height: 0.95;
+  margin: 0 0 var(--space-sm);
+}
+p { margin: 0 0 var(--space-md); }
+
+a { color: var(--color-cream); text-underline-offset: 0.2em; }
+a:hover { color: var(--color-pink); }
+
+/* Visible keyboard focus everywhere (cream on maroon) */
+:focus-visible {
+  outline: 3px solid var(--color-cream);
+  outline-offset: 4px;
+}
+/* On light surfaces, switch to a dark outline so it stays visible */
+.service :focus-visible,
+.book :focus-visible,
+.polaroid :focus-visible { outline-color: var(--color-ink); }
+
+/* Skip link for keyboard users */
+.skip-link {
+  position: absolute;
+  left: var(--space-sm);
+  top: -5rem;
+  background: var(--color-cream);
+  color: var(--color-ink);
+  padding: var(--space-xs) var(--space-sm);
+  z-index: 100;
+  transition: top 0.2s var(--ease);
+}
+.skip-link:focus { top: var(--space-sm); }
+
+/* 3. LAYOUT HELPERS ------------------------------------------------------ */
+.container {
+  width: min(100% - 2 * var(--gutter), var(--max-width));
+  margin-inline: auto;
+}
+.section { padding-block: var(--space-xl); }
+
+.display-heading {
+  font-size: var(--step-2);
+  color: var(--color-pink);
+  text-shadow: 3px 3px 0 rgba(0, 0, 0, 0.2);
+  margin-bottom: var(--space-lg);
+}
+
+/* 4. BUTTONS (calls to action) ------------------------------------------- */
+.btn-row { display: flex; flex-wrap: wrap; gap: var(--space-sm); }
+
+.btn {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-size: var(--step-0);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  text-decoration: none;
+  line-height: 1;
+  padding: 0.95rem 1.6rem;
+  border: 2px solid transparent;
+  border-radius: 999px;
+  transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease),
+              background-color 0.25s var(--ease), color 0.25s var(--ease);
+}
+.btn:hover { transform: translateY(-3px); box-shadow: 0 8px 18px rgba(0, 0, 0, 0.25); }
+.btn:active { transform: translateY(0); box-shadow: none; }
+
+/* Each variant sets its own hover color so the global a:hover can't wash it out */
+.btn--primary { background: var(--color-cream); color: var(--color-ink); }
+.btn--primary:hover { background: var(--color-white); color: var(--color-ink); }
+
+.btn--ghost { border-color: var(--color-blush); color: var(--color-cream); }
+.btn--ghost:hover { background: var(--color-cream); color: var(--color-ink); }
+
+.btn--dark { background: var(--color-ink); color: var(--color-cream); }
+.btn--dark:hover { background: var(--color-bg); color: var(--color-white); }
+
+.btn--big { font-size: var(--step-1); padding: 1.2rem 2.4rem; }
+
+/* 5. HEADER + NAVIGATION (Flexbox, wraps on small screens, no JS) -------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--color-bg);
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.25);
+}
+.site-nav { padding: var(--space-sm) var(--gutter); }
+.site-nav ul {
+  display: flex;
+  flex-wrap: wrap;                 /* wraps instead of overflowing */
+  justify-content: center;
+  align-items: center;
+  gap: 0.25rem var(--space-md);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.site-nav a {
+  color: var(--color-blush);
+  text-decoration: none;
+  font-weight: 400;
+  padding-block: 0.35rem;
+  border-bottom: 2px solid transparent;
+  transition: color 0.25s var(--ease), border-color 0.25s var(--ease),
+              background-color 0.25s var(--ease);
+}
+.site-nav a:hover { color: var(--color-white); border-color: var(--color-pink); }
+
+/* "Book a shoot" stands out as a pill so the main action is always in reach */
+.site-nav .site-nav__cta {
+  background: var(--color-cream);
+  color: var(--color-ink);
+  padding: 0.3rem 1rem;
+  border: 0;
+  border-radius: 999px;
+}
+.site-nav .site-nav__cta:hover { background: var(--color-white); color: var(--color-ink); }
+
+/* Scroll progress bar: fills left to right as you move down the page.
+   Hidden in browsers without scroll-driven animations. */
+.progress {
+  display: none;
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 4px;
+  background: var(--color-pink);
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+}
+
+/* 6. HERO (CSS Grid) ----------------------------------------------------- */
+.hero { padding-block: var(--space-md) var(--space-lg); }
+.hero .container {
+  display: grid;
+  gap: var(--space-md);
+  align-items: center;
+}
+.hero__title { margin: 0; }
+.hero__title img {
+  width: 100%;
+  max-width: 34rem;
+  aspect-ratio: 5 / 4;             /* trims the empty space under the logo */
+  object-fit: cover;
+  object-position: top;
+}
+
+.hero__lede {
+  font-size: var(--step-1);
+  line-height: 1.4;
+  max-width: 32ch;
+  color: var(--color-cream);
+}
+
+.photo {
+  margin: 0;
+  overflow: hidden;
+  border-radius: var(--radius-photo);
+  background: #5a2b2b;            /* shows while the photo loads */
+}
+.photo img { width: 100%; height: 100%; object-fit: cover; }
+
+.hero__main { position: relative; margin-bottom: var(--space-lg); }
+.hero__main .photo { aspect-ratio: 10 / 11; }
+.hero__monogram {
+  position: absolute;
+  right: -0.5rem;
+  bottom: -3rem;
+  width: clamp(7rem, 24vw, 13rem);
+}
+
+/* WORK: label + gallery for each category -------------------------------- */
+.work__category { display: grid; gap: var(--space-md); }
+.work__category + .work__category { margin-top: var(--space-xl); }
+
+.work__label h3 { font-size: var(--step-2); color: var(--color-cream); }
+.work__label p { color: var(--color-blush); max-width: 30ch; margin: 0; }
+
+/* Phones: a swipeable row that snaps photo to photo */
+.gallery {
+  display: flex;
+  gap: var(--space-md);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  list-style: none;
+  margin: 0;
+  padding: 0 0 var(--space-md);
+}
+.gallery > li { flex: 0 0 80%; scroll-snap-align: start; }
+
+/* Polaroid frame shared by every gallery photo */
+.polaroid {
+  margin: 0;
+  background: var(--color-cream);
+  color: var(--color-ink);
+  padding: var(--space-sm) var(--space-sm) var(--space-lg);
+  transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease);
+}
+.polaroid:hover {
+  transform: translateY(-6px) rotate(-0.6deg);
+  box-shadow: var(--shadow-lift);
+}
+.polaroid img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: var(--color-pink); }
+
+/* Temporary stand-ins until the real photos arrive */
+.polaroid--placeholder span {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 3;
+  background: var(--color-blush);
+  border: 2px dashed var(--color-ink);
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  color: var(--color-ink);
+}
+
+/* Red heart sticker, purely decorative */
+.heart {
+  position: absolute;
+  top: var(--space-md);
+  right: var(--space-md);
+  width: 2.25rem;
+  height: 2.25rem;
+  background: var(--color-heart);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 21s-8-5.2-8-11a4.6 4.6 0 0 1 8-3 4.6 4.6 0 0 1 8 3c0 5.800-8 11-8 11z'/%3E%3C/svg%3E") center / contain no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 21s-8-5.2-8-11a4.6 4.6 0 0 1 8-3 4.6 4.6 0 0 1 8 3c0 5.800-8 11-8 11z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+/* 7. SERVICES (Grid of cards, Flexbox inside each card) ------------------ */
+.services__grid { display: grid; gap: var(--space-lg); }
+
+.service {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: var(--color-cream);
+  color: var(--color-ink);
+  border-radius: var(--radius-card);
+  padding: var(--space-lg) var(--space-md);
+  transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease);
+}
+.service:hover { transform: translateY(-6px); box-shadow: var(--shadow-lift); }
+.service h3 { font-size: var(--step-2); }
+.service strong { font-weight: 500; }
+.service__list { margin: 0 0 var(--space-lg); padding-left: 1.25rem; }
+.service__list li + li { margin-top: var(--space-xs); }
+.service__list li::marker { color: var(--color-heart); }
+.service .btn { margin-top: auto; align-self: flex-start; }   /* buttons line up at the bottom */
+
+/* "I also do design" note */
+.also {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  margin-top: var(--space-lg);
+  padding: var(--space-sm);
+  border: 2px dashed var(--color-blush);
+  border-radius: var(--radius-card);
+}
+.also img { width: 5.5rem; aspect-ratio: 1; object-fit: cover; border-radius: 0.5rem; flex: none; }
+.also p { margin: 0; color: var(--color-blush); }
+.also a { color: var(--color-cream); font-weight: 400; }
+
+/* 8. ABOUT (Grid) -------------------------------------------------------- */
+.about .container { display: grid; gap: var(--space-lg); align-items: start; }
+.about .display-heading { margin-bottom: var(--space-sm); }
+
+.id-card {
+  background: var(--color-pink);
+  color: var(--color-ink);
+  border-radius: var(--radius-card);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  overflow: hidden;
+  margin: 0;
+}
+.id-card__label {
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  font-size: var(--step-1);
+  padding: var(--space-sm) var(--space-md);
+  margin: 0;
+}
+.id-card img { width: 100%; aspect-ratio: 8 / 7; object-fit: cover; }
+.id-card__name {
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  font-size: var(--step-2);
+  line-height: 1;
+  margin: 0;
+  padding: var(--space-md) var(--space-md) var(--space-lg);
+}
+.id-card__name span { display: block; border-bottom: 1px solid var(--color-ink); padding-bottom: var(--space-xs); }
+
+.about__text { position: relative; }
+.about__stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs) var(--space-lg);
+  list-style: none;
+  margin: 0 0 var(--space-md);
+  padding: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--color-blush);
+  font-weight: 400;
+}
+.about__stats strong { font-weight: 500; color: var(--color-cream); }
+.about__cursor {
+  display: none;              /* hidden on phones; shown in the 60em query below */
+  position: absolute;
+  left: calc(-1 * var(--space-xl) - 20rem);
+  top: 70%;
+  width: 15rem;
+  z-index: 2;
+}
+
+/* 9. HOW IT WORKS (Grid, numbered with a CSS counter) -------------------- */
+.process .container { display: grid; gap: var(--space-lg); align-items: center; }
+.process__title { margin-bottom: 0; }
+.process__photo { aspect-ratio: 3 / 2; }
+
+.steps {
+  list-style: none;
+  counter-reset: step;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-lg);
+}
+.step {
+  counter-increment: step;
+  position: relative;
+  padding-left: 5rem;
+}
+.step::before {
+  content: counter(step, decimal-leading-zero);
+  position: absolute;
+  left: 0;
+  top: -0.15em;
+  font-family: var(--font-display);
+  font-size: var(--step-2);
+  line-height: 1;
+  color: var(--color-pink);
+}
+.step h3 { font-size: var(--step-1); color: var(--color-cream); margin-bottom: var(--space-xs); }
+.step p { margin: 0; color: var(--color-blush); }
+
+/* 10. BOOK: final call to action on a pink band -------------------------- */
+.book { background: var(--color-pink); color: var(--color-ink); text-align: center; }
+.book .container { display: flex; flex-direction: column; align-items: center; }
+.book .display-heading {
+  color: var(--color-ink);
+  text-shadow: 3px 3px 0 rgba(255, 255, 255, 0.25);
+  margin-bottom: var(--space-md);
+}
+.book__lede { font-size: var(--step-1); line-height: 1.4; max-width: 34ch; margin-bottom: var(--space-lg); font-weight: 400; }
+
+/* 11. CONTACT + SUPPORT (Flexbox) ---------------------------------------- */
+.contact { padding-block: var(--space-lg) var(--space-xs); }
+.contact .container {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+.contact h2 { font-size: var(--step-0); color: var(--color-cream); margin-bottom: var(--space-xs); }
+.contact__list { display: flex; flex-wrap: wrap; gap: var(--space-xs) var(--space-lg); list-style: none; margin: 0; padding: 0; font-size: var(--step--1); }
+.contact__list a { color: var(--color-blush); text-decoration: none; }
+.contact__list a:hover { color: var(--color-white); text-decoration: underline; }
+
+.support { display: flex; align-items: flex-end; gap: var(--space-sm); }
+.support__note {
+  font-family: var(--font-script);
+  font-size: var(--step-0);
+  color: var(--color-blush);
+  transform: rotate(-6deg);
+  margin: 0 0 var(--space-md);
+  max-width: 8rem;
+  line-height: 1.1;
+}
+.support__arrow {
+  width: 3rem;
+  flex: none;
+  margin-bottom: var(--space-xs);
+  margin-left: -3rem;   /* pulls the arrow toward the note */
+}
+.support__qr { width: 12rem; flex: none; border-radius: 0.5rem; }
+
+/* 12. MOTION ------------------------------------------------------------- */
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: none; }
+}
+/* Slide only (no fade) so the logo, the largest element, paints immediately */
+@keyframes slide-up {
+  from { transform: translateY(24px); }
+  to   { transform: none; }
+}
+@keyframes grow-x {
+  to { transform: scaleX(1); }
+}
+
+/* Hero pieces arrive one after another */
+.hero .container > * { animation: fade-up 0.9s var(--ease) both; }
+.hero .container > :first-child { animation-name: slide-up; }
+.hero .container > :nth-child(2) { animation-delay: 0.12s; }
+.hero .container > :nth-child(3) { animation-delay: 0.24s; }
+
+/* Scroll-driven effects where supported; other browsers just show content */
+@supports (animation-timeline: view()) {
+  .reveal {
+    animation: fade-up linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 40%;
+  }
+}
+@supports (animation-timeline: scroll()) {
+  .progress {
+    display: block;
+    animation: grow-x linear both;
+    animation-timeline: scroll(root block);
+  }
+}
+
+/* Respect people who ask for less motion */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* 13. BREAKPOINTS (mobile first: we only add as the screen grows) -------- */
+@media (min-width: 40em) {
+  .site-nav a { font-size: var(--step-1); }
+  .services__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .contact .container { flex-direction: row; justify-content: space-between; align-items: flex-end; }
+}
+
+@media (min-width: 60em) {
+  :root { --header-offset: 5.5rem; }   /* nav fits on one line now */
+
+  /* Hero: logo + pitch on the left, big photo on the right */
+  .hero .container {
+    grid-template-columns: 1.1fr 0.9fr;
+    grid-template-areas:
+      "logo  main"
+      "pitch main";
+    column-gap: var(--space-xl);
+  }
+  .hero__title { grid-area: logo; align-self: end; }
+  .hero__pitch { grid-area: pitch; align-self: start; }
+  .hero__main  { grid-area: main; margin-bottom: 0; }
+  .hero__main .photo { aspect-ratio: 1; }
+
+  /* Work: the category label sticks beside its photos while they scroll by */
+  .work__category { grid-template-columns: 16rem minmax(0, 1fr); gap: var(--space-xl); align-items: start; }
+  .work__label { position: sticky; top: calc(var(--header-offset) + var(--space-md)); }
+  .gallery {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    overflow: visible;
+    padding: 0;
+  }
+
+  .about .container { grid-template-columns: 0.85fr 1.15fr; gap: var(--space-xl); }
+  .about__cursor { display: block; }
+
+  /* How it works: photo on the left, numbered steps on the right */
+  .process .container {
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas:
+      "title title"
+      "photo steps";
+    column-gap: var(--space-xl);
+  }
+  .process__title { grid-area: title; }
+  .process__photo { grid-area: photo; }
+  .steps { grid-area: steps; }
+}

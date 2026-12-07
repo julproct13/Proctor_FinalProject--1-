@@ -3,16 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Julian Proctor Photography | Concert and Portrait Photographer</title>
-  <meta name="description" content="Julian Proctor is a concert and portrait photographer. Browse concert, graduation and design work, see pricing, and get in touch to book a shoot.">
+  <title>Julian Proctor Photos | Concert and Graduation Photographer in Lubbock</title>
+  <meta name="description" content="Julian Proctor photographs concerts and graduations in Lubbock, Texas. See the work, check what's included, and request a quote for your shoot.">
 
   <!-- Open Graph (link previews) -->
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Julian Proctor Photography">
-  <meta property="og:description" content="Concert and portrait photography. Browse the portfolio and book a shoot.">
-  <meta property="og:image" content="https://julproctorphotography.com/images/og-image.jpg">
-  <meta property="og:url" content="https://julproctorphotography.com/">
-
+  <meta property="og:title" content="Julian Proctor Photos">
+  <meta property="og:description" content="Concert and graduation photography in Lubbock, Texas. See the work and request a quote.">
+  <meta property="og:image" content="https://julproct13.github.io/Proctor_FinalProject--1-/images/hero-editing.webp">
+  <meta property="og:image:alt" content="Hands editing photos on a laptop surrounded by cameras and memory cards">
+  <meta property="og:url" content="https://julproct13.github.io/Proctor_FinalProject--1-/">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -21,30 +21,41 @@
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat:wght@500&family=Kanit:wght@300;400;500&display=swap"></noscript>
 
   <link rel="icon" href="images/favicon.png" type="image/png">
-  <link rel="stylesheet" href="stylesss.css">
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
 
+  <!-- Sticky header: in-page navigation plus a scroll progress bar -->
   <header class="site-header">
     <nav class="site-nav" aria-label="Main">
       <ul>
-        <li><a href="index.html" aria-current="page">Home</a></li>
-        <li><a href="pricing.html">Pricing</a></li>
-        <li><a href="concert.html">Concert Photography</a></li>
-        <li><a href="grad.html">Grad Photos</a></li>
-        <li><a href="design.html">Design</a></li>
+        <li><a href="#work">Work</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#process">How it works</a></li>
+        <li><a class="site-nav__cta" href="#book">Book a shoot</a></li>
       </ul>
     </nav>
+    <div class="progress" aria-hidden="true"></div>
   </header>
 
   <main id="main">
 
+    <!-- HERO: who I am and what to do next -->
     <section class="hero" aria-label="Introduction">
       <div class="container">
         <h1 class="hero__title">
           <img src="images/logo-julian-proctor-photography.webp" alt="Julian Proctor Photos" width="1000" height="1000" fetchpriority="high">
         </h1>
+
+        <div class="hero__pitch">
+          <p class="hero__lede">Concert and graduation photography in Lubbock, Texas. I capture the loud nights and the big milestones, then get the photos to you fast.</p>
+          <div class="btn-row">
+            <a class="btn btn--primary" href="#book">Book a shoot</a>
+            <a class="btn btn--ghost" href="#work">See the work</a>
+          </div>
+        </div>
 
         <div class="hero__main">
           <figure class="photo">
@@ -52,15 +63,92 @@
           </figure>
           <img class="hero__monogram" src="images/logo-jp.webp" alt="JP monogram" width="300" height="300">
         </div>
-
-        <figure class="photo hero__side">
-          <img src="images/hero-editing.webp" alt="Black and white photo of hands editing photos on a laptop surrounded by cameras and memory cards" width="1200" height="800">
-        </figure>
       </div>
     </section>
 
-    <!-- ABOUT -->
-    <section class="section about reveal" aria-labelledby="about-title">
+    <!-- WORK: proof first. Sticky category labels on desktop, swipeable rows on phones -->
+    <section id="work" class="section work" aria-labelledby="work-title">
+      <div class="container">
+        <h2 id="work-title" class="display-heading work__title reveal">The work</h2>
+
+        <div class="work__category">
+          <div class="work__label">
+            <h3>Concert</h3>
+            <p>Sweat, lights and volume. Shots that feel like you were in the front row.</p>
+          </div>
+          <ul class="gallery" tabindex="0" aria-label="Concert photos">
+            <li class="polaroid">
+              <img src="images/concert.webp" alt="A shirtless guitarist and a drummer perform in front of a wall of amplifiers" width="800" height="640" loading="lazy">
+            </li>
+            <!-- PLACEHOLDER: replace with images/concert-2.webp -->
+            <li class="polaroid polaroid--placeholder"><span>Concert photo 2</span></li>
+            <!-- PLACEHOLDER: replace with images/concert-3.webp -->
+            <li class="polaroid polaroid--placeholder"><span>Concert photo 3</span></li>
+            <!-- PLACEHOLDER: replace with images/concert-4.webp -->
+            <li class="polaroid polaroid--placeholder"><span>Concert photo 4</span></li>
+          </ul>
+        </div>
+
+        <div class="work__category">
+          <div class="work__label">
+            <h3>Grad</h3>
+            <p>Cap, gown and the places that made your college years. Portraits you will actually want to frame.</p>
+          </div>
+          <ul class="gallery" tabindex="0" aria-label="Graduation photos">
+            <li class="polaroid">
+              <img src="images/grad.webp" alt="A Texas Tech graduate in cap, gown and red stole smiles beside a bronze horse statue at sunset" width="800" height="640" loading="lazy">
+            </li>
+            <!-- PLACEHOLDER: replace with images/grad-2.webp -->
+            <li class="polaroid polaroid--placeholder"><span>Grad photo 2</span></li>
+            <!-- PLACEHOLDER: replace with images/grad-3.webp -->
+            <li class="polaroid polaroid--placeholder"><span>Grad photo 3</span></li>
+            <!-- PLACEHOLDER: replace with images/grad-4.webp -->
+            <li class="polaroid polaroid--placeholder"><span>Grad photo 4</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES: what you can hire me for (quote only, no prices) -->
+    <section id="services" class="section services" aria-labelledby="services-title">
+      <div class="container">
+        <h2 id="services-title" class="display-heading reveal">What I shoot</h2>
+
+        <div class="services__grid">
+          <article class="service reveal">
+            <span class="heart" aria-hidden="true"></span>
+            <h3>Concert</h3>
+            <p>Live music photography for bands, artists and venues. I stay out of the way and catch the moments the crowd remembers.</p>
+            <ul class="service__list">
+              <li>Coverage of your set or the full show</li>
+              <li>Edited photos, with the count based on how long the set is</li>
+              <li><strong>Delivered in 2&ndash;3 days</strong>, so you can post while the show is still fresh</li>
+            </ul>
+            <a class="btn btn--dark" href="mailto:julproctor13@gmail.com?subject=Concert%20quote%20request&amp;body=Date%3A%0AVenue%3A%0ASet%20length%3A%0AAnything%20else%3A">Request a quote</a>
+          </article>
+
+          <article class="service reveal">
+            <span class="heart" aria-hidden="true"></span>
+            <h3>Grad</h3>
+            <p>Graduation portraits around campus or at a spot that means something to you, in cap and gown or casual.</p>
+            <ul class="service__list">
+              <li>Session at the location of your choice</li>
+              <li>Edited, retouched photos, with the count based on session length</li>
+              <li><strong>Delivered in 1&ndash;2 weeks</strong></li>
+            </ul>
+            <a class="btn btn--dark" href="mailto:julproctor13@gmail.com?subject=Grad%20quote%20request&amp;body=Date%3A%0ALocation%20ideas%3A%0AAnything%20else%3A">Request a quote</a>
+          </article>
+        </div>
+
+        <aside class="also reveal" aria-label="Design work">
+          <img src="images/design.webp" alt="Green poster with a butterfly sketch and the words Oh I'm just a girl trying to find a place in this world" width="800" height="640" loading="lazy">
+          <p>I also do posters and graphic design. <a href="mailto:julproctor13@gmail.com?subject=Design%20question">Ask me about it &rarr;</a></p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ABOUT: why you can trust me with your shoot -->
+    <section id="about" class="section about reveal" aria-labelledby="about-title">
       <div class="container">
         <figure class="id-card">
           <p class="id-card__label">It's me</p>
@@ -84,40 +172,46 @@
       </div>
     </section>
 
-    <!-- PORTFOLIO HIGHLIGHTS: the three case studies -->
-    <section class="section highlights reveal" aria-labelledby="highlights-title">
-      <div class="container highlights__grid">
-        <h2 id="highlights-title" class="display-heading highlights__title">Portfolio highlights</h2>
+    <!-- PROCESS: three steps from first message to finished photos -->
+    <section id="process" class="section process" aria-labelledby="process-title">
+      <div class="container">
+        <h2 id="process-title" class="display-heading process__title reveal">How it works</h2>
+        <figure class="photo process__photo reveal">
+          <img src="images/hero-editing.webp" alt="Black and white photo of hands editing photos on a laptop surrounded by cameras and memory cards" width="1200" height="800" loading="lazy">
+        </figure>
+        <ol class="steps">
+          <li class="step reveal">
+            <h3>Message me</h3>
+            <p>Tell me the date, the place and what you need.</p>
+          </li>
+          <li class="step reveal">
+            <h3>We plan it</h3>
+            <p>I send you a quote and we lock in the details.</p>
+          </li>
+          <li class="step reveal">
+            <h3>Get your photos</h3>
+            <p>Concert photos in 2&ndash;3 days. Grad photos in 1&ndash;2 weeks.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
 
-        <img class="highlights__folder" src="images/folder.webp" alt="" width="480" height="480" loading="lazy">
-
-        <article class="polaroid">
-          <span class="heart" aria-hidden="true"></span>
-          <h3><a href="concert.html">Concert</a></h3>
-          <img src="images/concert.webp" alt="A shirtless guitarist and a drummer perform in front of a wall of amplifiers" width="800" height="640" loading="lazy">
-        </article>
-
-        <article class="polaroid">
-          <span class="heart" aria-hidden="true"></span>
-          <h3><a href="grad.html">Grad</a></h3>
-          <img src="images/grad.webp" alt="A Texas Tech graduate in cap, gown and red stole smiles beside a bronze horse statue at sunset" width="800" height="640" loading="lazy">
-        </article>
-
-        <article class="polaroid">
-          <span class="heart" aria-hidden="true"></span>
-          <h3><a href="design.html">Design</a></h3>
-          <img src="images/design.webp" alt="Green poster with a butterfly sketch and the words Oh I'm just a girl trying to find a place in this world" width="800" height="640" loading="lazy">
-        </article>
+    <!-- BOOK: the final call to action -->
+    <section id="book" class="section book reveal" aria-labelledby="book-title">
+      <div class="container">
+        <h2 id="book-title" class="display-heading">Ready when you are</h2>
+        <p class="book__lede">Got a show coming up or a graduation on the calendar? Send me the details and I'll get back to you with a quote.</p>
+        <a class="btn btn--primary btn--big" href="mailto:julproctor13@gmail.com?subject=Booking%20request&amp;body=Concert%20or%20grad%3F%0ADate%3A%0ALocation%3A%0AAnything%20else%3A">Email me to book</a>
       </div>
     </section>
 
   </main>
 
-  <!-- CONTACT -->
+  <!-- CONTACT + SUPPORT -->
   <footer class="contact">
     <div class="container">
       <div>
-        <h2>Contact me:</h2>
+        <h2>Other ways to reach me:</h2>
         <ul class="contact__list">
           <li><a href="tel:+18065900742">(806) 590-0742</a></li>
           <li><a href="mailto:julproctor13@gmail.com">julproctor13@gmail.com</a></li>
