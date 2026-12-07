@@ -314,7 +314,12 @@ a:hover { color: var(--color-pink); }
   transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease);
 }
 .service:hover { transform: translateY(-6px); box-shadow: var(--shadow-lift); }
-.service h3 { font-size: var(--step-2); }
+.service h3 { font-size: var(--step-2); padding-right: 3rem; }   /* room for the heart */
+/* Center the heart on the heading line: card top padding + half the
+   difference between the heading's line box and the heart's height */
+.service .heart {
+  top: calc(var(--space-lg) + (var(--step-2) * 0.95 - 2.25rem) / 2);
+}
 .service strong { font-weight: 500; }
 .service__list { margin: 0 0 var(--space-lg); padding-left: 1.25rem; }
 .service__list li + li { margin-top: var(--space-xs); }
