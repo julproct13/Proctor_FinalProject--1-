@@ -274,19 +274,8 @@ a:hover { color: var(--color-pink); }
   transform: translateY(-6px) rotate(-0.6deg);
   box-shadow: var(--shadow-lift);
 }
-.polaroid img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: var(--color-pink); }
-
-/* Temporary stand-ins until the real photos arrive */
-.polaroid--placeholder span {
-  display: grid;
-  place-items: center;
-  aspect-ratio: 4 / 3;
-  background: var(--color-blush);
-  border: 2px dashed var(--color-ink);
-  font-family: var(--font-display);
-  text-transform: uppercase;
-  color: var(--color-ink);
-}
+/* Square frames fit both portrait and landscape shots without losing faces */
+.polaroid img { width: 100%; aspect-ratio: 1; object-fit: cover; background: var(--color-pink); }
 
 /* Red heart sticker, purely decorative */
 .heart {
