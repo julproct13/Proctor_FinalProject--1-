@@ -255,6 +255,16 @@ a:hover { color: var(--color-pink); }
 .gallery-page__back { display: inline-block; color: var(--color-blush); margin-bottom: var(--space-md); }
 .gallery-page__back:hover { color: var(--color-white); }
 .gallery-page__intro { color: var(--color-blush); max-width: 40ch; margin: calc(-1 * var(--space-md)) 0 var(--space-lg); }
+/* Empty frame holding a spot until a real photo goes in (swap the div for an <img>) */
+.polaroid__empty {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  background: var(--color-pink);
+  color: var(--color-ink);
+  font-family: var(--font-script);
+  font-size: var(--step-1);
+}
 .gallery--all {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
