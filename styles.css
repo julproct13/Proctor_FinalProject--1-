@@ -237,9 +237,10 @@ a:hover { color: var(--color-pink); }
 .hero__main .photo { aspect-ratio: 10 / 11; }
 .hero__monogram {
   position: absolute;
-  right: -0.5rem;
-  bottom: -4.5rem;
-  width: clamp(7rem, 24vw, 13rem);
+  /* sized and placed as a share of the photo, so it overlaps the bottom-right corner the same way at every width */
+  right: -5.5%;
+  bottom: -12%;
+  width: 32%;
 }
 
 /* WORK: label + gallery for each category -------------------------------- */
