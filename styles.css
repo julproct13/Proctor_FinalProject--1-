@@ -249,6 +249,19 @@ a:hover { color: var(--color-pink); }
 
 .work__label h3 { font-size: var(--step-2); color: var(--color-cream); }
 .work__label p { color: var(--color-blush); max-width: 30ch; margin: 0; }
+.work__more { margin-top: var(--space-md); }
+
+/* "View all" pages: every photo in one category, in a wrapping grid */
+.gallery-page__back { display: inline-block; color: var(--color-blush); margin-bottom: var(--space-md); }
+.gallery-page__back:hover { color: var(--color-white); }
+.gallery-page__intro { color: var(--color-blush); max-width: 40ch; margin: calc(-1 * var(--space-md)) 0 var(--space-lg); }
+.gallery--all {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
+  overflow: visible;
+  scroll-snap-type: none;
+  padding: 0;
+}
 
 /* Phones: a swipeable row that snaps photo to photo */
 .gallery {
@@ -531,6 +544,7 @@ a:hover { color: var(--color-pink); }
     overflow: visible;
     padding: 0;
   }
+  .gallery--all { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 
   .about .container { grid-template-columns: 0.85fr 1.15fr; gap: var(--space-xl); }
   .about__cursor { display: block; }
