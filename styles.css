@@ -265,6 +265,17 @@ a:hover { color: var(--color-pink); }
   font-family: var(--font-script);
   font-size: var(--step-1);
 }
+/* Handwritten label in the wide bottom strip of the frame, like ink on a real polaroid */
+.polaroid:has(.polaroid__caption) { padding-bottom: var(--space-sm); }
+.polaroid__caption {
+  margin: var(--space-sm) 0 0;
+  min-height: 2rem;
+  text-align: center;
+  font-family: var(--font-script);
+  font-size: var(--step-1);
+  line-height: 1.2;
+  color: var(--color-ink);
+}
 .gallery--all {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
